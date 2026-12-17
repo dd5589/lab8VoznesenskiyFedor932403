@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Портфолио фотографа Фёдора Вознесенского и галерея фотографий">
+  <title>Портфолио фотографа — Вознесенский Фёдор</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Вознесенский Фёдор</h1>
+    <p class="subtitle">Портфолио фотографа</p>
+    <nav><a href="#projects">Проекты</a><a href="#settings">Настройки</a><a href="#gallery">Галерея</a><a href="#contact">Контакты</a></nav>
+    <img class="avatar" src="/img/avatar.jpg" alt="Пейзажная фотография из подборки портфолио" width="160" height="160">
+  </header>
+
+  <main>
+    <section>
+      <h2>Навыки</h2>
+      <ul>
+        <li>Композиция кадра</li><li>Работа со светом</li>
+        <li>Постобработка (Lightroom, Photoshop)</li><li>Цветокоррекция</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Проекты</h2>
+      <div class="projects">
+        <article><img src="/img/gallery-05.jpg" alt="Ночной городской пейзаж"><h3>«Городской пейзаж ночью»</h3><p>Санкт-Петербург</p></article>
+        <article><img src="/img/gallery-01.jpg" alt="Горное озеро среди сосен"><h3>«Тишина гор»</h3><p>Урал</p></article>
+        <article><img src="/img/gallery-07.jpg" alt="Городская архитектура и улица"><h3>«Проспект Притомский днём»</h3><p>Кемерово</p></article>
+        <article><img src="/img/gallery-09.jpg" alt="Морские волны у скалистого берега"><h3>«Море в деталях»</h3><p>Сочи</p></article>
+      </div>
+    </section>
+
+    <section id="settings">
+      <h2>Настройки съёмки</h2>
+      <div class="settings">
+        <p>ISO: <b>400</b></p><p>Выдержка: <b>1/125 с</b></p>
+        <p>Диафрагма: <b>f/2.8</b></p><p>Фокусное расстояние: <b>35 mm</b></p>
+        <p>Баланс белого: <b>5200 K</b></p><p>Режим: <b>Manual</b></p>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2>Галерея фотографий</h2>
+      <div class="controls">
+        <button id="add-photo">Добавить фото</button>
+        <button id="add-album">Создать альбом</button>
+        <button id="toggle-gallery">Скрыть галерею</button>
+        <button id="theme-toggle">Тёмная тема</button>
+      </div>
+
+      <div id="gallery-content">
+        <div class="albums"><h3>Альбомы</h3><div id="album-list"></div></div>
+        <div class="gallery-main">
+          <div class="filters">
+            <label>Тег <select id="tag-filter"><option value="">Все теги</option></select></label>
+            <label>Сортировка <select id="sort"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option></select></label>
+          </div>
+          <p id="result-count" aria-live="polite"></p>
+          <div id="photos" class="photo-grid"></div>
+          <p id="empty-message" hidden>Фотографий нет. Добавьте фото или измените фильтр.</p>
+          <div class="pages"><button id="prev-page">Назад</button><span id="page-info"></span><button id="next-page">Далее</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Свяжитесь со мной</h2>
+      <form id="contact-form">
+        <label for="name">Имя</label><input id="name" required>
+        <label for="email">Email</label><input id="email" type="email" required>
+        <label for="message">Сообщение</label><textarea id="message" rows="4" required></textarea>
+        <button>Отправить</button>
+        <p class="note">Демонстрационная форма.</p>
+      </form>
+    </section>
+  </main>
+
+  <aside><h3>Любимое направление</h3><p>Пейзажная фотография</p><a href="https://clck.ru/3VnMZt">Моё портфолио</a></aside>
+  <footer>© <span id="year"></span> Вознесенский Фёдор</footer>
+
+  <dialog id="photo-dialog">
+    <form id="photo-form">
+      <h2 id="photo-title">Добавить фото</h2>
+      <input id="photo-id" type="hidden">
+      <label for="filename">Имя файла из public/img/</label><input id="filename" required placeholder="gallery-01.jpg"><p class="note">Положите JPG/PNG в папку public/img/ и укажите имя файла.</p>
+      <label for="photo-album">Альбом</label><select id="photo-album" required></select>
+      <label for="tags">Теги через запятую</label><input id="tags" placeholder="горы, природа">
+      <p class="note">Добавление эмулируется именем файла из public/img/.</p>
+      <div class="dialog-buttons"><button type="button" data-close>Отмена</button><button>Сохранить</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="album-dialog">
+    <form id="album-form">
+      <h2 id="album-title">Создать альбом</h2>
+      <input id="album-id" type="hidden">
+      <label for="album-name">Название альбома</label><input id="album-name" required maxlength="60">
+      <div class="dialog-buttons"><button type="button" data-close>Отмена</button><button>Сохранить</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="viewer" aria-label="Просмотр фотографии">
+    <img id="viewer-image" alt="Просмотр фотографии">
+    <p id="viewer-info"></p>
+    <div class="dialog-buttons">
+      <button id="viewer-edit">Изменить</button><button id="viewer-delete">Удалить</button><button type="button" data-close>Закрыть</button>
+    </div>
+  </dialog>
+  <p id="message-box" role="status" aria-live="polite"></p>
+</body>
+</html>
